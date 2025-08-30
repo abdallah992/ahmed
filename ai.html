@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مساعد الذكاء الاصطناعي | اختر مسارك</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      background-color: #f2f6fc;
+      color: #333;
+    }
+
+   
+   
+    label {
+      font-weight: bold;
+      display: block;
+      margin: 20px 0 5px;
+    }
+    select, input, textarea {
+      width: 100%;
+      padding: 10px;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background-color: #457b9d;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1em;
+      font-weight: bold;
+      border-radius: 5px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2c5282;
+    }
+    .result {
+      margin-top: 30px;
+      background: #e8f0fe;
+      padding: 20px;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+      <h1 class="logo">💡 قدوتي من بلدي</h1>
+      <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="projects.html">المجالات</a>
+        <a href="role_models_page.html">القدوات</a>
+        <a href="ai.html">اختبر نفسك</a>
+        <a href="contact_page.html">كن قدوة</a>
+      </nav>
+    </div>
+  </header>
+<div class="header1">
+  <h1>اعرف مجالك ومن انسب قدوة ليك</h1>
+  <p>هيا فلنتقد للغد ونصنع التغيير</p>
+  <p>انت ابن سوهاج</p>
+</div>
+<div class="container">
+  <form id="aiForm">
+    <label for="interest">ما أكثر شيء يثير اهتمامك؟</label>
+    <select id="interest" required>
+      <option value="">اختر...</option>
+      <option value="البرمجة">البرمجة</option>
+      <option value="التسويق الرقمي">التسويق الرقمي</option>
+      <option value="الذكاء الاصطناعي">الذكاء الاصطناعي</option>
+      <option value="التصميم">التصميم</option>
+      <option value="إدارة الأعمال">إدارة الأعمال</option>
+    </select>
+
+    <label for="strength">ما هي أقوى مهاراتك؟</label>
+    <input type="text" id="strength" placeholder="مثال: التفكير التحليلي، التواصل، الإبداع" required>
+
+    <label for="goal">ما هو هدفك خلال العام القادم؟</label>
+    <textarea id="goal" placeholder="مثال: إنشاء مشروع، إيجاد وظيفة، بناء ملف شخصي قوي" required></textarea>
+
+    <button type="submit">🔍 تحليل ومعرفة المجال الأنسب</button>
+  </form>
+
+  <div class="result" id="resultBox">
+    <h3>🔎 التوصية الذكية:</h3>
+    <p id="aiResult">جارٍ التحليل...</p>
+  </div>
+</div>
+ <footer>
+    <div class="container">
+      <p>© 2025 قدوتي من بلدي - جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+
+<script>
+document.getElementById('aiForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const interest = document.getElementById('interest').value;
+  const strength = document.getElementById('strength').value;
+  const goal = document.getElementById('goal').value;
+
+  let message = "";
+
+  if (interest.includes("البرمجة")) {
+    message += "🚀 يبدو أنك مهتم بالبرمجة! ننصحك بتعلم HTML, CSS, JavaScript، ثم اختيار مسار مثل تطوير الويب أو تطبيقات الهاتف.";
+  } else if (interest.includes("التسويق")) {
+    message += "📈 التسويق الرقمي عالم واسع، ابدأ بتعلم أساسيات الـ SEO والإعلانات على فيسبوك وجوجل، ثم طور مهاراتك في صناعة المحتوى.";
+  } else if (interest.includes("الذكاء الاصطناعي")) {
+    message += "🤖 الذكاء الاصطناعي رائع! تعلم Python، ثم انتقل إلى Machine Learning باستخدام مكتبات مثل TensorFlow أو Scikit-learn.";
+  } else if (interest.includes("التصميم")) {
+    message += "🎨 التصميم يحتاج ذوقًا ومهارة. جرب أدوات مثل Adobe XD وFigma وابدأ بتصميم واجهات تطبيقات أو مواقع.";
+  } else if (interest.includes("إدارة")) {
+    message += "📊 مهارات إدارة الأعمال أساسية لرواد الأعمال. ابدأ بفهم التسويق والإدارة المالية، وطور مهارات القيادة.";
+  } else {
+    message += "🔍 لم نتمكن من تحديد التوصية بناءً على اختيارك. حاول إدخال معلومات أكثر دقة.";
+  }
+
+  document.getElementById('aiResult').textContent = message;
+  document.getElementById('resultBox').style.display = "block";
+});
+</script>
+
+</body>
+</html>
